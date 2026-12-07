@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/branding/rustify-lobster.png" alt="Rustify's smiling orange lobster mascot with raised claws" width="280">
+  <img src="assets/branding/rustify-lobster.png" alt="Richard the Lobster, Rustify's smiling orange mascot with raised claws" width="280">
 </p>
 
 <h1 align="center">Rustify</h1>
@@ -17,7 +17,7 @@
 
 Rustify is a native, function-first Rust web framework inspired by Fastify. Build APIs with async functions, scoped plugins, explicit schema contracts, and optional application services. Rustify runs directly on **Tokio and Hyper**, with no JavaScript runtime, Axum, or Actix dependency.
 
-Our mascot is a **lobster**: a friendly companion to Rust's crab.
+Meet **Richard the Lobster**, Rustify's mascot and a friendly companion to Rust's crab.
 
 **Requirements:** Rust **1.94+**, Edition **2024**. Packages are currently unpublished; use the local workspace or a path dependency. Rustify is in early development, and API stability is not yet promised. See [release readiness](docs/release/README.md) for validation evidence and outstanding publication gates.
 
