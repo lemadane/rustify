@@ -141,7 +141,7 @@ Child services and hooks do not leak into parent or sibling scopes. Run `cargo r
 | `rustify-ecosystem` | Optional SQLite/migrations, jobs, cache, and templates |
 | `rustify-security` | Optional scoped security plugins and storage interfaces |
 | `rustify-tooling` | Optional OpenAPI, contained static files, and explicit MCP tools |
-| `rustify-cli` | Manifest inspection, OpenAPI export, diagnostics, scaffolding, and optional SQL tooling |
+| `rustify-cli` | Rust formatting, manifest inspection, OpenAPI export, diagnostics, scaffolding, and optional SQL tooling |
 | `rustify-sql` | Optional SQL-first pools, queries, transactions, mapping, and migrations |
 | `rustify-sql-macros` | SQL templates, files, and struct mapping/write derives |
 
@@ -160,6 +160,11 @@ Child services and hooks do not leak into parent or sibling scopes. Run `cargo r
 - [Fastify reference review](docs/fastify-reference.md)
 
 ## Validate the workspace
+
+Format an application from the terminal with `rustify fmt`, or use
+`rustify fmt --check` in CI. This command uses the installed `cargo fmt`/`rustfmt`
+and respects project formatting configuration. See [CLI formatting](docs/tooling.md#rust-code-formatting)
+for installation, individual files, and stdin support.
 
 ```sh
 cargo fmt --all -- --check

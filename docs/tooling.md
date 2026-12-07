@@ -12,6 +12,50 @@ Phase 6 adds the optional `rustify-tooling` crate and extends the `rustify` CLI.
 
 Default HTTP applications do not depend on `rustify-tooling`, cap-std, or the MCP SDK. The CLI depends on the OpenAPI subset only. The workspace owns this package and tests the declared Rust 1.94 minimum. The lockfile selects cap-std 3.4.6 and rmcp 3.12.1; the adapter explicitly restricts negotiation to MCP 2025-03-26. This is a tested compatibility target, not a claim of support for every later MCP revision.
 
+## Rust code formatting
+
+`rustify fmt` provides a terminal-only formatting command using the installed Rust
+toolchain's `cargo fmt` and `rustfmt`. It follows standard Rust formatting, including
+syntax-aware handling of Rustify handlers, async closures, attributes and macros.
+It does not apply the Accent reference project's Java-specific layout rules or
+format SQL/HTML inside Rust string literals.
+
+```sh
+rustup component add rustfmt
+cargo install --path crates/rustify-cli --locked
+
+rustify fmt
+rustify fmt --check
+rustify fmt --manifest-path /path/to/app/Cargo.toml
+rustify fmt src/main.rs src/handlers.rs
+rustify fmt --check src/main.rs
+rustify fmt --stdin < src/main.rs
+rustify fmt --stdin --check < src/main.rs
+rustify fmt --edition 2021 legacy.rs
+rustify fmt --config-path rustfmt.toml src/main.rs
+```
+
+Without explicit files, this runs `cargo fmt --all`: workspace packages and local
+path dependencies are formatted in place, with editions read from Cargo manifests.
+Explicit files use rustfmt directly and also follow out-of-line `mod` declarations;
+this is not a recursive directory scan. Standalone files/stdin default to Edition
+2024. Pass `--` before a filename beginning with a dash. Paths with spaces are supported.
+
+`--stdin` emits only formatted source to stdout. `--check` never writes source files:
+file/workspace checks print rustfmt differences, while stdin checks compare bytes
+and report `stdin needs formatting` on stderr. Stdin check mode buffers the original
+and formatted source in memory. Exit status is zero on success and nonzero for
+formatting differences or errors. Other formatter output and exit codes are passed
+through. Argument errors use `RUSTIFY_FMT_001`; failure to launch the formatter uses
+`RUSTIFY_FMT_002`. Cargo/rustfmt supply their own toolchain and parsing diagnostics.
+
+Existing `rustfmt.toml`/`.rustfmt.toml` settings and toolchain selection are respected;
+`--config-path` explicitly selects a configuration file. Pin the Rust toolchain in
+your application to keep developer and CI output aligned. Formatting is idempotent
+for a fixed toolchain/configuration. File writes follow rustfmt's behavior and are
+not an all-or-nothing transaction across a project. No build or application execution
+is required. No VS Code extension or Java runtime is involved.
+
 ## OpenAPI export
 
 ```sh

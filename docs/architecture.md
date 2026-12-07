@@ -41,6 +41,10 @@ All future APIs must arrive with real behavior and tests. Keep feature-gated pro
 
 `rustify-tooling` owns shared offline manifest validation, strict/explicit-partial OpenAPI export, capability-contained static assets, and explicitly authorized local MCP stdio tools. `rustify-web` forwards independent feature flags; `rustify-cli` links the OpenAPI subset and adds scaffolding; its optional `sql` feature enables database tooling. The SSR example composes existing template and reply APIs. These additions do not change manifest version 4 or the core dispatcher. See [tooling.md](tooling.md) for mapping limits, filesystem ownership, and the MCP trust boundary.
 
+The CLI's `fmt` command delegates Rust source formatting to the installed
+`cargo fmt` (workspace) or `rustfmt` (files/stdin), preserving project configuration
+and child diagnostics. It requires no formatter library in the HTTP runtime.
+
 ## Optional SQL package and proposed extensions
 
 `rustify-sql` owns the portable SQL API and optional framework lifecycle adapter; `rustify-sql-macros` parses templates and generates mapping/write implementations. SQLx supplies drivers, pooling and migrations. `rustify-web` forwards SQL driver features without enabling them by default. See [sql.md](sql.md) for checked-query syntax, portable types and backend limits.

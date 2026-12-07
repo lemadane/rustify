@@ -1,3 +1,4 @@
+mod format;
 mod scaffold;
 #[cfg(feature = "sql")]
 mod sql;
@@ -5,7 +6,7 @@ use rustify_core::{Diagnostic, Error, Manifest, Result, StatusCode};
 use serde_json::{Value, json};
 use std::process::ExitCode;
 
-const HELP: &str = "Rustify application tooling\n\nUsage: rustify <inspect|routes|schema|plugins|dependencies|validate|diagnose|openapi> --manifest <file> [--json]\n       rustify openapi --manifest <file> [--api-version <version>] [--allow-partial]\n       rustify scaffold <new-directory> --name <name> --rustify-path <rustify-web-directory> [--json]\n\nOptional SQL tooling (build with --features sql):\n       rustify sql <validate|schema|explain|generate|lint|migrate> [--file <sql>] [--table <table>] [--dir <migrations>] [--json]\n       Database URL is read from RUSTIFY_DATABASE_URL.\n\nRead a manifest exported by Rustify::export_manifest. No source scanning or\napplication execution is performed. Schema output describes declared contracts;\nschemas are checked with the framework offline compiler.\n";
+const HELP: &str = "Rustify application tooling\n\nUsage: rustify <inspect|routes|schema|plugins|dependencies|validate|diagnose|openapi> --manifest <file> [--json]\n       rustify openapi --manifest <file> [--api-version <version>] [--allow-partial]\n       rustify scaffold <new-directory> --name <name> --rustify-path <rustify-web-directory> [--json]\n       rustify fmt [--check] [--manifest-path <Cargo.toml> | <file.rs>...]\n       rustify fmt --stdin [--edition <edition>]\n       rustify fmt --help\n\nOptional SQL tooling (build with --features sql):\n       rustify sql <validate|schema|explain|generate|lint|migrate> [--file <sql>] [--table <table>] [--dir <migrations>] [--json]\n       Database URL is read from RUSTIFY_DATABASE_URL.\n\nManifest commands read exports from Rustify::export_manifest without application\nexecution. The fmt command formats Rust source using cargo fmt/rustfmt. Schema output describes declared contracts;\nschemas are checked with the framework offline compiler.\n";
 
 fn cli_error(message: impl Into<String>) -> Error {
     Error::new(
@@ -105,6 +106,19 @@ fn run(arguments: &[String]) -> Result<Option<Value>> {
     Ok(Some(value))
 }
 fn main() -> ExitCode {
+    let native_arguments: Vec<_> = std::env::args_os().skip(1).collect();
+    if native_arguments
+        .first()
+        .is_some_and(|argument| argument == "fmt")
+    {
+        return match format::run(&native_arguments[1..]) {
+            Ok(status) => status,
+            Err(error) => {
+                eprintln!("{}", json!(error.diagnostic()));
+                ExitCode::FAILURE
+            }
+        };
+    }
     let arguments: Vec<String> = std::env::args().skip(1).collect();
     match run(&arguments) {
         Ok(Some(value)) => {
