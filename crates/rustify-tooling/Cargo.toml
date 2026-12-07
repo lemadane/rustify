@@ -1,0 +1,39 @@
+[package]
+name = "rustify-tooling"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+readme = "README.md"
+keywords = ["web", "http", "async", "framework"]
+categories = ["web-programming::http-server"]
+description = "Optional OpenAPI, static files, and MCP integration for Rustify"
+
+[features]
+default = []
+openapi = []
+static-files = ["dep:cap-std", "dep:libc", "dep:tokio", "dep:sha2", "dep:httpdate", "dep:mime_guess", "dep:http"]
+mcp = ["dep:rmcp", "dep:tokio", "dep:jsonschema", "dep:futures-util"]
+
+[dependencies]
+rustify-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+libc = { version = "0.2", optional = true }
+cap-std = { version = "3.4.5", optional = true }
+tokio = { workspace = true, optional = true }
+sha2 = { version = "0.10", optional = true }
+httpdate = { version = "1", optional = true }
+mime_guess = { version = "2", optional = true }
+http = { workspace = true, optional = true }
+rmcp = { version = "3.9", default-features = false, features = ["server", "transport-io", "macros", "base64"], optional = true }
+jsonschema = { version = "0.33", default-features = false, optional = true }
+futures-util = { version = "0.3", default-features = false, features = ["std", "async-await"], optional = true }
+
+[dev-dependencies]
+jsonschema = { version = "0.33", default-features = false }
+tokio.workspace = true
+tempfile = "3"
+
+[lints]
+workspace = true

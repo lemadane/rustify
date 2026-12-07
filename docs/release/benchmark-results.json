@@ -1,0 +1,128 @@
+{
+  "timestamp_utc": "2026-12-07T22:40:20.124264+00:00",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "cpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           39 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  12\nOn-line CPU(s) list:                     0-11\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Core(TM) i7-10710U CPU @ 1.10GHz\nCPU family:                              6\nModel:                                   166\nThread(s) per core:                      2\nCore(s) per socket:                      6\nSocket(s):                               1\nStepping:                                0\nCPU(s) scaling MHz:                      26%\nCPU max MHz:                             4700.0000\nCPU min MHz:                             400.0000\nBogoMIPS:                                3199.92\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust sgx bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities\nVirtualization:                          VT-x\nL1d cache:                               192 KiB (6 instances)\nL1i cache:                               192 KiB (6 instances)\nL2 cache:                                1.5 MiB (6 instances)\nL3 cache:                                12 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-11\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Mitigation; Aligned branch/return thunks\nVulnerability Itlb multihit:             KVM: Mitigation: Split huge pages\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Mitigation; Clear CPU buffers; SMT vulnerable\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Mitigation; Enhanced IBRS\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI SW loop, KVM SW loop\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace",
+  "lockfile_sha256": "50e351d941c742306984174b97c51dcaa7fd974424cc1e1c63d4a1f5d16857f4",
+  "server_binary_sha256": "a8506ece3d793283df3926ce9817e9fba0e40cf3a653996dad850437a1a8ba03",
+  "memory": "MemTotal:       16021308 kB",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2",
+  "postgres": "postgres (PostgreSQL) 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+  "configuration": {
+    "profile": "release",
+    "http": "HTTP/1.1 keep-alive",
+    "database_connections": 16,
+    "postgres_defaults": true,
+    "tls": false,
+    "payload": {
+      "items": [
+        {
+          "quantity": 2,
+          "unit_cents": 1200
+        },
+        {
+          "quantity": 3,
+          "unit_cents": 450
+        },
+        {
+          "quantity": 1,
+          "unit_cents": 999
+        }
+      ]
+    },
+    "load": "closed-loop; Python threads on same host; no think time",
+    "host_isolation": "none; other desktop/build processes may run",
+    "warmup_per_endpoint": 100
+  },
+  "results": [
+    {
+      "endpoint": "/json",
+      "concurrency": 1,
+      "requests": 500,
+      "errors": 0,
+      "elapsed_seconds": 0.2868759809935,
+      "requests_per_second": 1742.9134299372695,
+      "server_cpu_seconds": 0.11000000000000001,
+      "server_peak_rss_kib": 6840,
+      "latency_ms": {
+        "50": 0.5305350059643388,
+        "95": 0.732849002815783,
+        "99": 0.8099809929262847
+      }
+    },
+    {
+      "endpoint": "/json",
+      "concurrency": 8,
+      "requests": 4000,
+      "errors": 0,
+      "elapsed_seconds": 3.206906634994084,
+      "requests_per_second": 1247.3079061147594,
+      "server_cpu_seconds": 1.0899999999999999,
+      "server_peak_rss_kib": 7344,
+      "latency_ms": {
+        "50": 5.139835993759334,
+        "95": 15.339734993176535,
+        "99": 21.80296799633652
+      }
+    },
+    {
+      "endpoint": "/json",
+      "concurrency": 32,
+      "requests": 16000,
+      "errors": 0,
+      "elapsed_seconds": 10.919074757999624,
+      "requests_per_second": 1465.3256209531808,
+      "server_cpu_seconds": 4.199999999999999,
+      "server_peak_rss_kib": 8696,
+      "latency_ms": {
+        "50": 17.61324700783007,
+        "95": 48.75112800800707,
+        "99": 77.16953300405294
+      }
+    },
+    {
+      "endpoint": "/crud",
+      "concurrency": 1,
+      "requests": 500,
+      "errors": 0,
+      "elapsed_seconds": 2.051254746998893,
+      "requests_per_second": 243.75324455995997,
+      "server_cpu_seconds": 0.6600000000000001,
+      "server_peak_rss_kib": 8828,
+      "latency_ms": {
+        "50": 3.760317005799152,
+        "95": 6.542427989188582,
+        "99": 12.789633998181671
+      }
+    },
+    {
+      "endpoint": "/crud",
+      "concurrency": 8,
+      "requests": 4000,
+      "errors": 0,
+      "elapsed_seconds": 3.163436321003246,
+      "requests_per_second": 1264.447769484877,
+      "server_cpu_seconds": 4.749999999999999,
+      "server_peak_rss_kib": 8852,
+      "latency_ms": {
+        "50": 6.058421000489034,
+        "95": 9.000460006063804,
+        "99": 10.869191988604143
+      }
+    },
+    {
+      "endpoint": "/crud",
+      "concurrency": 32,
+      "requests": 16000,
+      "errors": 0,
+      "elapsed_seconds": 14.066798094994738,
+      "requests_per_second": 1137.4301310042358,
+      "server_cpu_seconds": 19.950000000000003,
+      "server_peak_rss_kib": 10452,
+      "latency_ms": {
+        "50": 24.49295799306128,
+        "95": 57.29447299381718,
+        "99": 77.90736999595538
+      }
+    }
+  ]
+}

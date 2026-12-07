@@ -1,0 +1,1 @@
+{"manifest_version": 1, "application": "fuzz", "framework_version": "0.1.0", "routes": [{"method": "POST", "path": "/echo/{value}", "name": "echo", "handler": "fuzz", "description": null, "source": {"file": "fuzz", "line": 1, "column": 1}, "body_schema": {"type": "object", "properties": {"name": {"type": "string"}}}, "response_schema": null}]}

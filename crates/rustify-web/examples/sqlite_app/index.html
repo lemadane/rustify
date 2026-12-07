@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Rustify notes</title></head>
+<body><h1>Rustify notes</h1>
+<p>Persistent SQLite notes. Use POST /notes with a JSON body to add a note.</p>
+<ul>{% for note in notes %}<li>#{{ note.id }}: {{ note.body }}</li>{% else %}<li>No notes yet.</li>{% endfor %}</ul>
+</body></html>

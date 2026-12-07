@@ -1,0 +1,37 @@
+[package]
+name = "rustify-ecosystem"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+readme = "README.md"
+keywords = ["web", "http", "async", "framework"]
+categories = ["web-programming::http-server"]
+description = "Optional SQLite, jobs, cache, and template integrations for Rustify"
+
+[features]
+default = []
+sqlite = ["dep:sqlx", "dep:tokio", "dep:libsqlite3-sys"]
+jobs = ["dep:tokio", "dep:futures-util", "dep:serde_json"]
+cache = ["dep:tokio", "dep:bytes"]
+templates = ["dep:minijinja", "dep:serde"]
+
+[dependencies]
+# Require a bundled SQLite release patched for RUSTSEC-2026-0459.
+libsqlite3-sys = { version = "0.39", optional = true }
+rustify-core.workspace = true
+sqlx = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "sqlite", "migrate"], optional = true }
+tokio = { workspace = true, optional = true }
+futures-util = { version = "0.3", default-features = false, features = ["std", "async-await"], optional = true }
+serde_json = { workspace = true, optional = true }
+bytes = { workspace = true, optional = true }
+serde = { workspace = true, optional = true }
+minijinja = { version = "2.18", features = ["fuel"], optional = true }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["test-util"] }
+serde_json.workspace = true
+tempfile = "3"
+
+[lints]
+workspace = true

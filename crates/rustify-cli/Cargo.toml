@@ -1,0 +1,30 @@
+[package]
+name = "rustify-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+readme = "README.md"
+keywords = ["web", "http", "async", "framework"]
+categories = ["web-programming::http-server"]
+description = "Inspect exported Rustify application manifests"
+
+[[bin]]
+name = "rustify"
+path = "src/main.rs"
+
+[features]
+sql = ["dep:rustify-sql", "dep:tokio"]
+
+[dependencies]
+rustify-sql = { path = "../rustify-sql", version = "0.1.0", optional = true, features = ["postgres", "mysql"] }
+tokio = { workspace = true, optional = true }
+rustify-tooling = { path = "../rustify-tooling", version = "0.1.0", features = ["openapi"] }
+rustify-core.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+tempfile = "3"

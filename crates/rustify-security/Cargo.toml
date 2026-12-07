@@ -1,0 +1,23 @@
+[package]
+name = "rustify-security"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+readme = "README.md"
+keywords = ["web", "http", "async", "framework"]
+categories = ["web-programming::http-server"]
+description = "Optional scoped security plugins for Rustify"
+
+[dependencies]
+# Enforce the RFC 2822 parser fix even for downstream dependency resolution.
+time = { version = "0.3.47", default-features = false }
+rustify-core.workspace = true
+http.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+cookie = { version = "0.18", features = ["signed", "percent-encode"] }
+getrandom = "0.3"
+
+[lints]
+workspace = true

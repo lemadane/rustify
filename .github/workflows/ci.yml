@@ -1,0 +1,186 @@
+name: CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * 1'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - run: cargo fmt --all -- --check
+      - run: cargo check --workspace --all-targets --all-features --locked
+      - run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+      - run: cargo test --workspace --all-features --locked
+      - run: cargo doc --workspace --all-features --no-deps --locked
+  msrv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: '1.94.0'
+      - run: cargo check --workspace --all-targets --all-features --locked
+  transport-features:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        feature: ['', http2, tls, websocket, multipart]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo check -p rustify-core --all-targets --no-default-features --features '${{ matrix.feature }}' --locked
+
+  ecosystem-features:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        feature: ['', sqlite, jobs, cache, templates]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo check -p rustify-web --all-targets --no-default-features --features '${{ matrix.feature }}' --locked
+      - run: cargo test -p rustify-ecosystem --no-default-features --features '${{ matrix.feature }}' --locked
+
+  tooling-features:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        feature: ['', openapi, static-files, mcp]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo check -p rustify-web --all-targets --no-default-features --features '${{ matrix.feature }}' --locked
+      - run: cargo test -p rustify-tooling --no-default-features --features '${{ matrix.feature }}' --locked
+  scaffold:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo run -p rustify-cli --locked -- scaffold /tmp/rustify-generated --name generated-app --rustify-path "$PWD/crates/rustify-web"
+      - run: cargo test --manifest-path /tmp/rustify-generated/Cargo.toml
+      - run: cargo run --manifest-path /tmp/rustify-generated/Cargo.toml -- /tmp/generated-manifest.json
+      - run: cargo run -p rustify-cli --locked -- validate --manifest /tmp/generated-manifest.json
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo install cargo-audit --version 0.23.0 --locked
+      - run: cargo audit
+      - run: cargo audit --file fuzz/Cargo.lock
+      - run: cargo audit --file benchmarks/Cargo.lock
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo package --workspace --all-features --allow-dirty --locked
+      - run: python3 scripts/check-packages.py
+  fuzz:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        target: [boundaries, http1]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@nightly
+      - run: cargo install cargo-fuzz --version 0.13.2 --locked
+      - run: cargo fuzz run ${{ matrix.target }} -- -max_total_time=30 -max_len=4096 -timeout=5
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: fuzz-${{ matrix.target }}
+          path: fuzz/artifacts/
+  workload-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - run: cargo fmt --manifest-path benchmarks/Cargo.toml -- --check
+      - run: cargo clippy --manifest-path benchmarks/Cargo.toml --locked -- -D warnings
+      - run: cargo build --manifest-path benchmarks/Cargo.toml --release --locked
+      - run: PG_BIN="$(pg_config --bindir)" python3 benchmarks/run.py --requests-per-worker 20 --concurrency 1 4 --output /tmp/workload-smoke.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: workload-smoke
+          path: /tmp/workload-smoke.json
+  deployment:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo build -p rustify-web --example deployment --locked
+      - run: python3 scripts/deployment-smoke.py
+      - run: docker build -f deployment/Dockerfile -t rustify-deployment .
+      - run: |
+          set -euo pipefail
+          docker run -d --name rustify-smoke --read-only --cap-drop ALL --security-opt no-new-privileges --pids-limit 128 --memory 256m --cpus 1 -p 127.0.0.1:8080:8080 rustify-deployment
+          trap 'docker rm -f rustify-smoke' EXIT
+          curl --fail --retry 20 --retry-delay 1 --retry-connrefused http://127.0.0.1:8080/health/ready
+          docker stop --time 15 rustify-smoke
+          test "$(docker inspect --format '{{.State.ExitCode}}' rustify-smoke)" = 0
+          docker logs rustify-smoke | grep application_closed
+      - run: docker run --rm -v "$PWD/deployment/nginx.conf:/etc/nginx/nginx.conf:ro" nginx:stable nginx -t
+
+  sql-features:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        feature: ['', sqlite, postgres, mysql, framework]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo check -p rustify-sql --all-targets --no-default-features --features '${{ matrix.feature }}' --locked
+  sql-postgres:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: disposable-test-password
+          POSTGRES_DB: rustify_sql
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test -p rustify-sql --no-default-features --features postgres --locked --test backends -- --ignored
+        env:
+          RUSTIFY_SQL_TEST_URL: postgres://postgres:disposable-test-password@127.0.0.1:5432/rustify_sql
+      - run: python3 scripts/sql-checked-smoke.py
+  sql-mysql:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - image: mysql:8.4
+            health: mysqladmin ping -h localhost -pdisposable-test-password
+          - image: mariadb:11.4
+            health: mariadb-admin ping -h localhost -pdisposable-test-password
+    services:
+      database:
+        image: ${{ matrix.image }}
+        env:
+          MYSQL_ROOT_PASSWORD: disposable-test-password
+          MYSQL_ROOT_HOST: '%'
+          MYSQL_DATABASE: rustify_sql
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd "${{ matrix.health }}"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test -p rustify-sql --no-default-features --features mysql --locked --test backends -- --ignored
+        env:
+          RUSTIFY_SQL_TEST_URL: mysql://root:disposable-test-password@127.0.0.1:3306/rustify_sql

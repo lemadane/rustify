@@ -1,0 +1,78 @@
+{
+  "recorded_at": "2026-12-07T22:50:17.786345+00:00",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "revision": null,
+  "revision_note": "Workspace has no Git repository; lockfiles and verified package hashes are recorded instead.",
+  "lockfile_sha256": {
+    "Cargo.lock": "531d2a215e8bc3eb92cdd5ac756bf6f95122a7487bb3fe8155cbcf6ce310a207",
+    "fuzz/Cargo.lock": "bbd21100c2c3d1327a19496afb746757ce8dedb36ff68761857c5921686d921c",
+    "benchmarks/Cargo.lock": "50e351d941c742306984174b97c51dcaa7fd974424cc1e1c63d4a1f5d16857f4"
+  },
+  "workspace_tests": {
+    "passed": 104,
+    "failed": 0,
+    "ignored": 1,
+    "ignored_note": "External database contract is run separately against disposable servers."
+  },
+  "checks_passed": [
+    "workspace all-target/all-feature check",
+    "workspace all-target/all-feature Clippy with -D warnings",
+    "workspace format check",
+    "workspace all-feature tests and rustdoc with -D warnings",
+    "Rust 1.94 all-target/all-feature check",
+    "independent SQL driver features and web SQL features",
+    "standalone SQL CLI migration/introspection/validation/redaction test",
+    "checked SQL valid-column compilation and missing-column rejection",
+    "PostgreSQL 16 disposable contract including migrations",
+    "MariaDB 10.11.14 disposable contract including migrations",
+    "default HTTP deployment signal/drain smoke",
+    "scaffold generated-application tests",
+    "all eight package builds and source/license/metadata archive checks"
+  ],
+  "dependency_audits": {
+    "workspace": {
+      "vulnerabilities": 0,
+      "warnings": {}
+    },
+    "fuzz": {
+      "vulnerabilities": 0,
+      "warnings": {}
+    },
+    "benchmarks": {
+      "vulnerabilities": 0,
+      "warnings": {}
+    }
+  },
+  "fuzz": {
+    "sanitizer": "none",
+    "boundaries_executions": 204923,
+    "http1_executions": 24382,
+    "seconds_per_target": 31,
+    "regression": "Matchit parameter-count panic rejected before insertion"
+  },
+  "workload": {
+    "measured_responses": 41000,
+    "warmup_responses": 200,
+    "errors": 0,
+    "details": "benchmark-results.json"
+  },
+  "package_sha256": {
+    "rustify-cli-0.1.0.crate": "05f7c9a248e531a79ae1e58764e0042a2faf765981f383d4d927bc935d737f71",
+    "rustify-core-0.1.0.crate": "7e1573d2c4d30b8f5290d57ecf37a723227baef9ff6aff8a7077252fc8397bb0",
+    "rustify-ecosystem-0.1.0.crate": "4f74d49002e787331bd2fd14f973e495fcd61af12e6288f7e24c571538aa5fbd",
+    "rustify-security-0.1.0.crate": "14b591792dd8d130319a850457fd7afa151e7de5f7dd8d07c3146b49c0cfe5bb",
+    "rustify-sql-0.1.0.crate": "d360c9bb6db55d31164fab4eda1e33439a0fcbe94364a157385906f361328662",
+    "rustify-sql-macros-0.1.0.crate": "fd5337563d89ef1ee4e63c75bce3e8c70a3b43c5b61c09791cc50ac2edc4b205",
+    "rustify-tooling-0.1.0.crate": "245889b818fb037f24a1716ca5da8846ed5c2085a6ea1027eacd9e5bf10346bf",
+    "rustify-web-0.1.0.crate": "e7f8ec8ee3489370be4b88f5a03672a67cd6bc4d4ff141b95956d7804e85fff5"
+  },
+  "not_verified_locally": [
+    "MySQL 8.4 live server",
+    "MariaDB 11.4 (10.11.14 tested locally)",
+    "Docker image/Compose and nginx execution",
+    "AddressSanitizer campaigns (host preload conflict)",
+    "CPU profiling (host perf restriction)",
+    "SQLx offline metadata workflow"
+  ],
+  "publication": "Not published. Registry ownership, canonical repository, private security channel, release owner and release verification gates remain open."
+}

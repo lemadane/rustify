@@ -1,0 +1,75 @@
+[package]
+name = "rustify-web"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+readme = "README.md"
+keywords = ["web", "http", "async", "framework"]
+categories = ["web-programming::http-server"]
+description = "Rustify: function-first native Rust web framework"
+
+[features]
+sql = ["dep:rustify-sql", "rustify-sql/framework"]
+sql-postgres = ["sql", "rustify-sql/postgres"]
+sql-mysql = ["sql", "rustify-sql/mysql"]
+sql-checked = ["sql", "rustify-sql/checked"]
+openapi = ["dep:rustify-tooling", "rustify-tooling/openapi"]
+static-files = ["dep:rustify-tooling", "rustify-tooling/static-files"]
+mcp = ["dep:rustify-tooling", "rustify-tooling/mcp"]
+tooling = ["openapi", "static-files"]
+default = []
+http2 = ["rustify-core/http2"]
+tls = ["rustify-core/tls"]
+websocket = ["rustify-core/websocket"]
+multipart = ["rustify-core/multipart"]
+transport = ["http2", "tls", "websocket", "multipart"]
+security = ["dep:rustify-security"]
+sqlite = ["dep:rustify-ecosystem", "rustify-ecosystem/sqlite"]
+jobs = ["dep:rustify-ecosystem", "rustify-ecosystem/jobs"]
+cache = ["dep:rustify-ecosystem", "rustify-ecosystem/cache"]
+templates = ["dep:rustify-ecosystem", "rustify-ecosystem/templates"]
+ecosystem = ["sqlite", "jobs", "cache", "templates"]
+
+[dependencies]
+rustify-sql = { path = "../rustify-sql", version = "0.1.0", optional = true }
+rustify-tooling = { path = "../rustify-tooling", version = "0.1.0", optional = true }
+rustify-ecosystem = { path = "../rustify-ecosystem", version = "0.1.0", optional = true }
+rustify-security = { path = "../rustify-security", version = "0.1.0", optional = true }
+rustify-core.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+futures-util = "0.3"
+tracing.workspace = true
+schemars.workspace = true
+tokio.workspace = true
+serde.workspace = true
+tracing-subscriber.workspace = true
+
+[lints]
+workspace = true
+
+[[example]]
+name = "security"
+required-features = ["security"]
+
+[[example]]
+name = "transport"
+required-features = ["transport"]
+
+[[example]]
+name = "sqlite_app"
+required-features = ["ecosystem"]
+
+[[example]]
+name = "ssr"
+required-features = ["tooling", "templates"]
+
+[[example]]
+name = "mcp"
+required-features = ["mcp"]
+
+[[example]]
+name = "sql"
+required-features = ["sql"]

@@ -1,0 +1,46 @@
+{
+  "checked_at": "2026-12-07T22:40:20.503558+00:00",
+  "source": "https://crates.io/api/v1/crates/{name}",
+  "names": [
+    {
+      "name": "rustify-cli",
+      "status": "occupied",
+      "version": "0.2.0"
+    },
+    {
+      "name": "rustify-core",
+      "status": "not_found",
+      "http_status": 404
+    },
+    {
+      "name": "rustify-ecosystem",
+      "status": "not_found",
+      "http_status": 404
+    },
+    {
+      "name": "rustify-security",
+      "status": "not_found",
+      "http_status": 404
+    },
+    {
+      "name": "rustify-sql",
+      "status": "not_found",
+      "http_status": 404
+    },
+    {
+      "name": "rustify-sql-macros",
+      "status": "not_found",
+      "http_status": 404
+    },
+    {
+      "name": "rustify-tooling",
+      "status": "not_found",
+      "http_status": 404
+    },
+    {
+      "name": "rustify-web",
+      "status": "not_found",
+      "http_status": 404
+    }
+  ]
+}

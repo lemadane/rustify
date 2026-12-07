@@ -1,0 +1,27 @@
+[workspace]
+members = ["crates/rustify-core", "crates/rustify-web", "crates/rustify-cli", "crates/rustify-security", "crates/rustify-ecosystem", "crates/rustify-tooling", "crates/rustify-sql", "crates/rustify-sql-macros"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+rust-version = "1.94"
+
+[workspace.dependencies]
+rustify-core = { path = "crates/rustify-core", version = "0.1.0" }
+bytes = "1"
+http = "1"
+http-body-util = "0.1"
+hyper = { version = "1", features = ["server", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "signal", "time", "sync", "io-util"] }
+matchit = "0.9"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+schemars = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"

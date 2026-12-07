@@ -1,0 +1,7 @@
+target
+**/target
+fuzz
+benchmarks
+.git
+.codex
+**/__pycache__

@@ -1,0 +1,31 @@
+[package]
+name = "rustify-fuzz"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[workspace]
+
+[dependencies]
+libfuzzer-sys = "0.4"
+rustify-core = { path = "../crates/rustify-core" }
+rustify-tooling = { path = "../crates/rustify-tooling", features = ["openapi"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt", "time", "net", "io-util", "sync"] }
+
+[[bin]]
+name = "boundaries"
+path = "fuzz_targets/boundaries.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "http1"
+path = "fuzz_targets/http1.rs"
+test = false
+doc = false
+bench = false

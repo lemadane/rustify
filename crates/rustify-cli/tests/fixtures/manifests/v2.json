@@ -1,0 +1,49 @@
+{
+  "manifest_version": 2,
+  "application": "compatibility",
+  "framework_version": "0.1.0",
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "name": "health",
+      "handler": "health",
+      "description": null,
+      "source": {
+        "file": "app.rs",
+        "line": 1,
+        "column": 1
+      },
+      "body_schema": null,
+      "response_schema": {
+        "type": "object",
+        "required": [
+          "ok"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "scope": 0
+    }
+  ],
+  "scopes": [
+    {
+      "id": 0,
+      "parent": null,
+      "name": "compatibility",
+      "prefix": "",
+      "dependencies": [],
+      "services": [],
+      "required_services": [],
+      "hooks": [],
+      "on_send": 0,
+      "error_hooks": [],
+      "application_hooks": [],
+      "custom_error_handler": false
+    }
+  ]
+}

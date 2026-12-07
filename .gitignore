@@ -1,0 +1,22 @@
+# Cargo build and package artifacts.
+/target/
+/fuzz/target/
+/benchmarks/target/
+
+# Generated application manifests.
+/.rustify/
+
+# Fuzzer output; named regression seeds remain trackable.
+/fuzz/artifacts/
+/fuzz/coverage/
+# libFuzzer-generated corpus names are 40 lowercase hexadecimal characters.
+/fuzz/corpus/*/[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]
+
+# Python bytecode caches.
+**/__pycache__/
+
+# Default SQLite example database and SQLite sidecar files, in any working directory.
+rustify-example.sqlite
+rustify-example.sqlite-journal
+rustify-example.sqlite-wal
+rustify-example.sqlite-shm

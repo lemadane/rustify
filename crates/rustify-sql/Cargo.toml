@@ -1,0 +1,31 @@
+[package]
+name = "rustify-sql"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+readme = "README.md"
+description = "SQL-first pooled database access for Rustify"
+keywords = ["sql", "database", "async"]
+categories = ["database"]
+
+[lints]
+workspace = true
+
+[features]
+framework = ["dep:rustify-core"]
+default = ["sqlite"]
+sqlite = ["sqlx/sqlite", "dep:libsqlite3-sys"]
+postgres = ["sqlx/postgres"]
+mysql = ["sqlx/mysql"]
+checked = ["sqlx/macros"]
+
+[dependencies]
+rustify-core = { workspace = true, optional = true }
+rustify-sql-macros = { path = "../rustify-sql-macros", version = "0.1.0" }
+sqlx = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "tls-rustls-ring", "any", "migrate"] }
+libsqlite3-sys = { version = "0.39", optional = true }
+
+[dev-dependencies]
+tempfile = "3"
+tokio.workspace = true

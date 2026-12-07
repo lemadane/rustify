@@ -1,0 +1,22 @@
+[package]
+name = "rustify-sql-macros"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+readme = "README.md"
+description = "SQL interpolation and mapping macros for Rustify"
+keywords = ["sql", "database", "async"]
+categories = ["database"]
+
+[lints]
+workspace = true
+
+[lib]
+proc-macro = true
+
+[dependencies]
+syn = { version = "2", features = ["full"] }
+quote = "1"
+proc-macro2 = "1"
+proc-macro-crate = "3"
