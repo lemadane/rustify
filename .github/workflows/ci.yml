@@ -92,7 +92,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@nightly
       - run: cargo install cargo-fuzz --version 0.13.2 --locked
       - run: cargo fuzz run ${{ matrix.target }} -- -max_total_time=30 -max_len=4096 -timeout=5
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: fuzz-${{ matrix.target }}
@@ -108,7 +108,7 @@ jobs:
       - run: cargo clippy --manifest-path benchmarks/Cargo.toml --locked -- -D warnings
       - run: cargo build --manifest-path benchmarks/Cargo.toml --release --locked
       - run: PG_BIN="$(pg_config --bindir)" python3 benchmarks/run.py --requests-per-worker 20 --concurrency 1 4 --output /tmp/workload-smoke.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: workload-smoke
           path: /tmp/workload-smoke.json
