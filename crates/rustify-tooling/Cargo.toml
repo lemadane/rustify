@@ -20,7 +20,7 @@ rustify-core.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 libc = { version = "0.2", optional = true }
-cap-std = { version = "3.4.5", optional = true }
+cap-std = { version = "4.0.3", optional = true }
 tokio = { workspace = true, optional = true }
 sha2 = { version = "0.10", optional = true }
 httpdate = { version = "1", optional = true }
