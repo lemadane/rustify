@@ -1,0 +1,10 @@
+Generated with the built-in imagegen tool.
+
+Use case: logo-brand
+Asset type: original Rustify software framework mascot, reusable standalone illustration for GitHub README, documentation, stickers and avatars.
+Primary request: Create a lovable lobster mascot for Rustify, a native Rust web framework. One original character, unmistakably a lobster with an elongated segmented abdomen, visible curled fan tail, two large rounded pincer claws, two long curved antennae, and small walking legs. Friendly confident smiling face with simple expressive dark eyes. Pose is welcoming and energetic, standing upright in a slight three-quarter turn, with one claw raised in greeting and the other held outward. Keep the tail clearly visible to distinguish the lobster silhouette.
+Style: professional clean flat cartoon mascot, bold smooth dark warm-brown outlines, rounded geometric shapes, restrained cel shading, very readable at small sizes, charming developer-community character, polished sticker-like design without sticker border.
+Palette: rich rust-orange and coral shell, warm peach highlights, dark brown outlines. Simple limited palette.
+Composition: single full-body character centered on a square canvas, generous clear padding around antennae, claws and tail, no cropping.
+Background: genuinely transparent alpha background, no scenery, no floor, no cast shadow.
+Constraints: no text, no letters, no wordmark, no watermark, no accessories, no gear emblem, no computer, no extra characters. Create a distinct lobster identity; do not depict a broad round crab body. Output a high-quality PNG.

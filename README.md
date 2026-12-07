@@ -1,5 +1,9 @@
 # Rustify
 
+<p align="center">
+  <img src="assets/branding/rustify-lobster.png" alt="Rustify's smiling orange lobster mascot with raised claws" width="280">
+</p>
+
 **Built for humans. Engineered for AI agents. Powered by Rust.**
 
 Rustify is a native, function-first Rust web framework inspired by Fastify. It runs directly on Tokio and Hyper; there is no JavaScript runtime, Axum, or Actix dependency.
