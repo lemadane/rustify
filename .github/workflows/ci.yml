@@ -9,7 +9,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
@@ -21,7 +21,7 @@ jobs:
   msrv:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@master
         with:
           toolchain: '1.94.0'
@@ -32,7 +32,7 @@ jobs:
       matrix:
         feature: ['', http2, tls, websocket, multipart]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo check -p rustify-core --all-targets --no-default-features --features '${{ matrix.feature }}' --locked
 
@@ -46,7 +46,7 @@ jobs:
           - web_feature: session-auth
             security_feature: session-auth
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo check -p rustify-web --all-targets --no-default-features --features '${{ matrix.web_feature }}' --locked
       - run: cargo test -p rustify-security --no-default-features --features '${{ matrix.security_feature }}' --locked
@@ -57,7 +57,7 @@ jobs:
       matrix:
         feature: ['', sqlite, jobs, cache, templates, s3]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo check -p rustify-web --all-targets --no-default-features --features '${{ matrix.feature }}' --locked
       - run: cargo test -p rustify-ecosystem --no-default-features --features '${{ matrix.feature }}' --locked
@@ -68,14 +68,14 @@ jobs:
       matrix:
         feature: ['', openapi, static-files, mcp]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo check -p rustify-web --all-targets --no-default-features --features '${{ matrix.feature }}' --locked
       - run: cargo test -p rustify-tooling --no-default-features --features '${{ matrix.feature }}' --locked
   scaffold:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo run -p rustify-cli --locked -- scaffold /tmp/rustify-generated --name generated-app --rustify-path "$PWD/crates/rustify-web"
       - run: cargo test --manifest-path /tmp/rustify-generated/Cargo.toml
@@ -84,7 +84,7 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo install cargo-audit --version 0.23.0 --locked
       - run: cargo audit
@@ -93,7 +93,7 @@ jobs:
   package:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo package --workspace --all-features --allow-dirty --locked
       - run: python3 scripts/check-packages.py
@@ -103,7 +103,7 @@ jobs:
       matrix:
         target: [boundaries, http1]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@nightly
       - run: cargo install cargo-fuzz --version 0.13.2 --locked
       - run: cargo fuzz run ${{ matrix.target }} -- -max_total_time=30 -max_len=4096 -timeout=5
@@ -115,7 +115,7 @@ jobs:
   workload-smoke:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
@@ -130,7 +130,7 @@ jobs:
   deployment:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo build -p rustify-web --example deployment --locked
       - run: python3 scripts/deployment-smoke.py
@@ -151,7 +151,7 @@ jobs:
       matrix:
         feature: ['', sqlite, postgres, mysql, framework]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo check -p rustify-sql --all-targets --no-default-features --features '${{ matrix.feature }}' --locked
   sql-postgres:
@@ -167,7 +167,7 @@ jobs:
           --health-cmd pg_isready
           --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo test -p rustify-sql --no-default-features --features postgres --locked --test backends -- --ignored
         env:
@@ -194,7 +194,7 @@ jobs:
           --health-cmd "${{ matrix.health }}"
           --health-interval 5s --health-timeout 5s --health-retries 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo test -p rustify-sql --no-default-features --features mysql --locked --test backends -- --ignored
         env:
