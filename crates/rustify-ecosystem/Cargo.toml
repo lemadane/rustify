@@ -30,7 +30,7 @@ futures-util = { version = "0.3", default-features = false, features = ["std", "
 serde_json = { workspace = true, optional = true }
 bytes = { workspace = true, optional = true }
 serde = { workspace = true, optional = true }
-minijinja = { version = "2.18", features = ["fuel"], optional = true }
+minijinja = { version = "3.1", features = ["fuel"], optional = true }
 
 [dev-dependencies]
 tokio = { workspace = true, features = ["test-util"] }
