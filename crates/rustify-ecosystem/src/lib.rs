@@ -1,6 +1,9 @@
 //! Optional, explicitly installed application infrastructure.
 //! Core HTTP applications do not need any of these features.
 
+#[cfg(feature = "s3")]
+pub mod s3;
+
 #[cfg(feature = "cache")]
 pub mod cache;
 #[cfg(feature = "jobs")]
@@ -11,6 +14,7 @@ pub mod sqlite;
 pub mod templates;
 
 #[cfg(any(
+    feature = "s3",
     feature = "sqlite",
     feature = "jobs",
     feature = "cache",

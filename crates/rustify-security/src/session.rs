@@ -194,6 +194,40 @@ impl Session {
         state.destroyed = false;
         Ok(())
     }
+    /// Rotate into fresh authentication data without first granting it to the old ID.
+    /// Drops all prior data. Old-ID invalidation precedes new-record creation; failures
+    /// after deletion never restore the old record. Use after credential verification.
+    #[cfg(feature = "session-auth")]
+    pub async fn regenerate_with(&self, data: Map<String, Value>) -> Result<()> {
+        if serde_json::to_vec(&data)
+            .map_err(|_| super::config_error("Invalid session data"))?
+            .len()
+            > self.config.max_data_bytes
+        {
+            return Err(super::config_error("Session data exceeds configured limit"));
+        }
+        let mut state = self.state.lock().await;
+        if state.destroyed {
+            return Err(super::config_error("Session is invalidated"));
+        }
+        state.destroyed = true;
+        self.cookies
+            .remove(&self.config.cookie_name, &self.config.cookie)?;
+        if let Some(id) = &state.id
+            && !self.store.delete(id).await?
+        {
+            return Err(unavailable());
+        }
+        state.id = None;
+        state.data.clear();
+        let id = self.create(data.clone()).await?;
+        self.cookies
+            .set(&self.config.cookie_name, &id, &self.config.cookie)?;
+        state.id = Some(id);
+        state.data = data;
+        state.destroyed = false;
+        Ok(())
+    }
     /// Invalidate the server record and expire the browser cookie. Further writes fail.
     pub async fn destroy(&self) -> Result<()> {
         let mut state = self.state.lock().await;
@@ -209,7 +243,7 @@ impl Session {
     }
 }
 #[derive(Clone)]
-struct Installed;
+pub(crate) struct Installed;
 /// Install after cookies. No session is created until a mutation or explicit rotation.
 pub fn sessions(
     plugin: &mut Plugin<'_>,

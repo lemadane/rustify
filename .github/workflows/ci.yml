@@ -36,11 +36,26 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo check -p rustify-core --all-targets --no-default-features --features '${{ matrix.feature }}' --locked
 
+  security-features:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - web_feature: security
+            security_feature: ''
+          - web_feature: session-auth
+            security_feature: session-auth
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo check -p rustify-web --all-targets --no-default-features --features '${{ matrix.web_feature }}' --locked
+      - run: cargo test -p rustify-security --no-default-features --features '${{ matrix.security_feature }}' --locked
+
   ecosystem-features:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        feature: ['', sqlite, jobs, cache, templates]
+        feature: ['', sqlite, jobs, cache, templates, s3]
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable

@@ -4,6 +4,8 @@ mod cookies;
 mod cors;
 mod rate_limit;
 mod session;
+#[cfg(feature = "session-auth")]
+pub mod session_auth;
 
 pub use auth::{Principal, authorize, bearer_auth};
 pub use cookie::{Key, SameSite};

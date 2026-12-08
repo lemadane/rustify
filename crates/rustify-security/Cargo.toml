@@ -9,7 +9,13 @@ keywords = ["web", "http", "async", "framework"]
 categories = ["web-programming::http-server"]
 description = "Optional scoped security plugins for Rustify"
 
+[features]
+default = []
+session-auth = ["dep:serde", "dep:subtle"]
+
 [dependencies]
+serde = { workspace = true, optional = true }
+subtle = { version = "2", optional = true }
 # Enforce the RFC 2822 parser fix even for downstream dependency resolution.
 time = { version = "0.3.47", default-features = false }
 rustify-core.workspace = true

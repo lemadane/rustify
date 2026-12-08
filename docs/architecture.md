@@ -50,3 +50,22 @@ and child diagnostics. It requires no formatter library in the HTTP runtime.
 `rustify-sql` owns the portable SQL API and optional framework lifecycle adapter; `rustify-sql-macros` parses templates and generates mapping/write implementations. SQLx supplies drivers, pooling and migrations. `rustify-web` forwards SQL driver features without enabling them by default. See [sql.md](sql.md) for checked-query syntax, portable types and backend limits.
 
 The [unified framework extension roadmap](unified-framework-roadmap.md) describes proposed resources, messaging and application-service integrations. Future adapters must reuse scoped services and lifecycle hooks and retain independent feature flags. Module names in that proposal are design directions, not existing exports.
+
+## Optional S3 storage
+
+`rustify-ecosystem` owns the independent `s3` feature, re-exported by
+`rustify-web::s3`. It wraps the Apache `object_store` S3 adapter with explicit
+configuration, lazy file handles, bounded buffered transfers, and sanitized
+diagnostics. Registration installs a scoped client without network I/O or worker
+tasks. The existing `ecosystem` bundle does not enable S3. See [S3 storage](s3.md)
+for credentials, endpoint support, listing behavior, and limits.
+
+## Optional browser-session authentication
+
+The separate `session-auth` feature in `rustify-security`, re-exported by
+`rustify-web::session_auth`, composes existing cookies, sessions, and scoped
+authorization with explicit verifier/user-lookup callbacks and synchronizer-token
+CSRF protection. Endpoints require explicit registration. Login invalidates the
+old ID before creating fresh authentication data, and every authenticated request
+reloads its current public identity. No dispatcher or manifest semantics change.
+See [session authentication and PrimalJS](session-auth.md).

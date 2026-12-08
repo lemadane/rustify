@@ -95,3 +95,8 @@ Sources are trusted application code. There is no filesystem loader, user-suppli
 The integration tests use real temporary SQLite files: migration idempotence/checksums/failure rollback, persistence across restart, transaction commit/rollback, scope isolation, startup gating over HTTP, and dependent worker/database shutdown. Job tests cover admission bounds, retries, errors/panics/timeouts, draining, cancellation, and owner drop. Cache tests use a controlled clock for TTL and stale-fill rejection. Templates test escaping, strict values, syntax, output, and fuel limits.
 
 Run `cargo test -p rustify-ecosystem --all-features --locked` and the workspace checks in [CONTRIBUTING.md](../CONTRIBUTING.md). CI also checks each integration feature independently. The selected local cache/job implementations require no external-service mocks; future distributed adapters must be tested against their actual services.
+
+## Optional S3 storage
+
+The independent `s3` feature adds S3-compatible bucket clients and lazy file
+handles. It is not included in the `ecosystem` bundle. See [S3 storage](s3.md).

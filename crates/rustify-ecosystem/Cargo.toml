@@ -7,16 +7,20 @@ rust-version.workspace = true
 readme = "README.md"
 keywords = ["web", "http", "async", "framework"]
 categories = ["web-programming::http-server"]
-description = "Optional SQLite, jobs, cache, and template integrations for Rustify"
+description = "Optional SQLite, jobs, cache, template, and S3 integrations for Rustify"
 
 [features]
 default = []
 sqlite = ["dep:sqlx", "dep:tokio", "dep:libsqlite3-sys"]
 jobs = ["dep:tokio", "dep:futures-util", "dep:serde_json"]
 cache = ["dep:tokio", "dep:bytes"]
+s3 = ["dep:object_store", "dep:bytes", "dep:futures-util", "dep:tokio", "dep:serde", "dep:serde_json", "dep:http", "dep:url"]
 templates = ["dep:minijinja", "dep:serde"]
 
 [dependencies]
+object_store = { version = "0.14.2", default-features = false, features = ["aws"], optional = true }
+http = { workspace = true, optional = true }
+url = { version = "2", optional = true }
 # Require a bundled SQLite release patched for RUSTSEC-2026-0459.
 libsqlite3-sys = { version = "0.39", optional = true }
 rustify-core.workspace = true

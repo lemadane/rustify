@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/branding/rustify-lobster.png" alt="Richard the Lobster, Rustify's smiling orange mascot with raised claws" width="280">
+  <img src="assets/branding/rustify-lobster.png" alt="Robbie the Lobster, Rustify's smiling orange mascot with raised claws" width="280">
 </p>
 
 <h1 align="center">Rustify</h1>
@@ -17,7 +17,7 @@
 
 Rustify is a native, function-first Rust web framework inspired by Fastify. Build APIs with async functions, scoped plugins, explicit schema contracts, and optional application services. Rustify runs directly on **Tokio and Hyper**, with no JavaScript runtime, Axum, or Actix dependency.
 
-Meet **Richard the Lobster**, Rustify's mascot and a friendly companion to Rust's crab.
+Meet **Robbie the Lobster**, Rustify's mascot and a friendly companion to Rust's crab.
 
 **Requirements:** Rust **1.94+**, Edition **2024**. Packages are currently unpublished; use the local workspace or a path dependency. Rustify is in early development, and API stability is not yet promised. See [release readiness](docs/release/README.md) for validation evidence and outstanding publication gates.
 
@@ -97,6 +97,7 @@ Enable these on your `rustify-web` dependency, for example `features = ["securit
 
 | Feature | Adds |
 | --- | --- |
+| `session-auth` | Cookie-session login/logout, CSRF, current-user lookup, and PrimalJS-compatible endpoints |
 | `security` | CORS, bearer authentication/authorization, signed cookies, sessions, and rate limiting |
 | `http2`, `tls`, `websocket`, `multipart` | Individual transport capabilities; `transport` enables all four |
 | `sql` | SQL-first SQLite access, bound query templates, row mapping, transactions, and migrations |
@@ -104,6 +105,7 @@ Enable these on your `rustify-web` dependency, for example `features = ["securit
 | `sql-checked` | SQLx compile-time query checking; see [requirements and syntax](docs/sql.md) |
 | `sqlite` | SQLite pool and migration lifecycle integration through `rustify-ecosystem` |
 | `jobs`, `cache`, `templates` | Bounded background jobs, expiring memory cache, or MiniJinja templates |
+| `s3` | S3-compatible object reads/writes, lazy file handles, listing, and presigned URLs |
 | `ecosystem` | Convenience bundle: `sqlite`, `jobs`, `cache`, and `templates` |
 | `openapi`, `static-files` | OpenAPI export or contained static-file serving; `tooling` enables both |
 | `mcp` | Explicitly registered, authorized local stdio MCP tools |
@@ -243,10 +245,12 @@ Run examples from the repository root with `cargo run -p rustify-web --example <
 | [hello](crates/rustify-web/examples/hello.rs) | JSON responses and path parameters | — |
 | [users](crates/rustify-web/examples/users.rs) | Schema contracts and manifest export | — |
 | [plugins](crates/rustify-web/examples/plugins.rs) | Scoped hooks, services, and public/protected routes | — |
+| [session_auth](crates/rustify-web/examples/session_auth.rs) | PrimalJS-compatible session auth with an Argon2 verifier | `--features session-auth` |
 | [security](crates/rustify-web/examples/security.rs) | Optional security plugins | `--features security` |
 | [transport](crates/rustify-web/examples/transport.rs) | Streaming, SSE, and optional transports | `--features transport` |
 | [sql](crates/rustify-web/examples/sql.rs) | Bound SQL and a database-backed route | `--features sql` |
 | [sqlite_app](crates/rustify-web/examples/sqlite_app.rs) | SQLite, migrations, jobs, caching, and templates | `--features ecosystem` |
+| [s3](crates/rustify-web/examples/s3.rs) | Optional S3 bucket client and scoped object reads | `--features s3` |
 | [ssr](crates/rustify-web/examples/ssr.rs) | Server-rendered HTML, static assets, and OpenAPI | `--features tooling,templates` |
 | [mcp](crates/rustify-web/examples/mcp.rs) | Explicit local stdio MCP tools | `--features mcp` |
 | [deployment](crates/rustify-web/examples/deployment.rs) | Readiness, liveness, and graceful shutdown | — |
@@ -260,7 +264,7 @@ Consult each example's source and its guide for environment variables and option
 | [`rustify-web`](crates/rustify-web) | Public API, prelude, feature flags, and examples |
 | [`rustify-core`](crates/rustify-core) | Routing, dispatch, schemas, server, injection, and metadata |
 | [`rustify-security`](crates/rustify-security) | Scoped security plugins and storage interfaces |
-| [`rustify-ecosystem`](crates/rustify-ecosystem) | SQLite services, jobs, cache, and templates |
+| [`rustify-ecosystem`](crates/rustify-ecosystem) | SQLite services, jobs, cache, templates, and optional S3 storage |
 | [`rustify-sql`](crates/rustify-sql) | SQL pools, queries, transactions, mapping, and migrations |
 | [`rustify-sql-macros`](crates/rustify-sql-macros) | SQL templates, SQL files, and mapping/write derives |
 | [`rustify-tooling`](crates/rustify-tooling) | OpenAPI, static files, and explicit MCP tools |
@@ -271,8 +275,8 @@ Consult each example's source and its guide for environment variables and option
 | Topic | Guides |
 | --- | --- |
 | Build an API | [HTTP API](docs/api.md) · [Schemas](docs/schemas.md) · [Plugins and hooks](docs/plugins.md) |
-| Add services | [SQL and migrations](docs/sql.md) · [Jobs, cache, SQLite, and templates](docs/ecosystem.md) |
-| Secure and stream | [Security](docs/security.md) · [Transport, TLS, WebSockets, and uploads](docs/transport.md) |
+| Add services | [SQL and migrations](docs/sql.md) · [Jobs, cache, SQLite, and templates](docs/ecosystem.md) · [S3 storage](docs/s3.md) |
+| Secure and stream | [Security](docs/security.md) · [Session auth and PrimalJS](docs/session-auth.md) · [Transport, TLS, WebSockets, and uploads](docs/transport.md) |
 | Developer tooling | [CLI, OpenAPI, static files, SSR, and MCP](docs/tooling.md) |
 | Operate an application | [Resource limits and logging](docs/operations.md) · [Deployment](docs/maintenance/deployment.md) |
 | Maintain and upgrade | [Compatibility](docs/maintenance/README.md) · [Upgrade guidance](docs/maintenance/upgrading.md) · [Changelog](CHANGELOG.md) |

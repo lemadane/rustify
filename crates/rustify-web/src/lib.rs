@@ -28,6 +28,7 @@ pub use rustify_security as security;
 
 /// Optional application infrastructure; enable individual features or `ecosystem`.
 #[cfg(any(
+    feature = "s3",
     feature = "sqlite",
     feature = "jobs",
     feature = "cache",
@@ -42,3 +43,11 @@ pub use rustify_tooling as tooling;
 /// Optional SQL-first database API.
 #[cfg(feature = "sql")]
 pub use rustify_sql as sql;
+
+/// Optional S3-compatible bucket and object API; enable `s3`.
+#[cfg(feature = "s3")]
+pub use rustify_ecosystem::s3;
+
+/// Optional cookie-session authentication and PrimalJS-compatible endpoints.
+#[cfg(feature = "session-auth")]
+pub use rustify_security::session_auth;

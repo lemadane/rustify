@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Add optional `session-auth`: explicit PrimalJS-compatible auth routes, scoped credential/current-user callbacks, CSRF and origin validation, and fresh-data session rotation.
+
+- Add an independent optional `s3` integration with scoped bucket clients, lazy file handles, bounded object/JSON transfers, metadata, listing, deletion, and presigned URLs. See [S3 storage](docs/s3.md) for configuration and limits.
+
 No crates have been published. This records development-snapshot changes.
 
 ### Compatibility changes

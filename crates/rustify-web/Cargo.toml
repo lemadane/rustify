@@ -25,10 +25,12 @@ websocket = ["rustify-core/websocket"]
 multipart = ["rustify-core/multipart"]
 transport = ["http2", "tls", "websocket", "multipart"]
 security = ["dep:rustify-security"]
+session-auth = ["security", "rustify-security/session-auth"]
 sqlite = ["dep:rustify-ecosystem", "rustify-ecosystem/sqlite"]
 jobs = ["dep:rustify-ecosystem", "rustify-ecosystem/jobs"]
 cache = ["dep:rustify-ecosystem", "rustify-ecosystem/cache"]
 templates = ["dep:rustify-ecosystem", "rustify-ecosystem/templates"]
+s3 = ["dep:rustify-ecosystem", "rustify-ecosystem/s3"]
 ecosystem = ["sqlite", "jobs", "cache", "templates"]
 
 [dependencies]
@@ -39,6 +41,7 @@ rustify-security = { path = "../rustify-security", version = "0.1.0", optional =
 rustify-core.workspace = true
 
 [dev-dependencies]
+argon2 = "0.6"
 serde_json.workspace = true
 futures-util = "0.3"
 tracing.workspace = true
@@ -73,3 +76,11 @@ required-features = ["mcp"]
 [[example]]
 name = "sql"
 required-features = ["sql"]
+
+[[example]]
+name = "s3"
+required-features = ["s3"]
+
+[[example]]
+name = "session_auth"
+required-features = ["session-auth"]
